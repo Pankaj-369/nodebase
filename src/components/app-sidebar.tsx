@@ -1,11 +1,12 @@
 "use client";
 
 import {
-    CreditCardIcon,
-    FolderOpenIcon,
-    HistoryIcon,
-    KeyIcon, LogOutIcon,
-    StarIcon
+  CreditCardIcon,
+  FolderOpenIcon,
+  HistoryIcon,
+  KeyIcon,
+  LogOutIcon,
+  StarIcon,
 } from "lucide-react";
 
 import Image from "next/image";
@@ -21,7 +22,7 @@ import {
     SidebarMenuButton,
     SidebarMenuItem
 } from "./ui/sidebar";
-import { useRouter,usePathname } from "next/navigation";
+import { useRouter, usePathname } from "next/navigation";
 import { authClient } from "@/lib/auth-client";
 import { useHasActiveSubscription } from "@/features/subscriptions/hooks/use-subscription";
 
@@ -49,25 +50,31 @@ const menuItems = [
 ]
 
 const AppSidebar = () => {
+  const router = useRouter();
+  const pathname = usePathname();
+  const { hasActiveSubscription, isLoading } = useHasActiveSubscription();
+  const { data: session, isPending: isSessionPending } = authClient.useSession();
 
-    const router =useRouter();
-    const pathname =usePathname();
-    const {hasActiveSubscription,isLoading} = useHasActiveSubscription();
+  const handleSignOut = async () => {
+    await authClient.signOut();
+    router.replace("/login");
+    router.refresh();
+  };
 
-
-    return (
-        <Sidebar collapsible="icon">
-            <SidebarHeader>
-                <SidebarMenuItem>
-                    <SidebarMenuButton asChild className="gap-x-4
-                    h-10 px-4">
-                        <Link href="/" prefetch>
-                        <Image width={30} height={30} alt="nodebase" src="/logos/logo.svg"/>
-                        <span className="font-semibold text-sm">Nodebase</span>
-                        </Link>
-                    </SidebarMenuButton>
-                </SidebarMenuItem>
-            </SidebarHeader>
+  return (
+    <Sidebar collapsible="icon" className="border-r bg-background">
+      <SidebarHeader className="border-b">
+        <SidebarMenuItem>
+          <SidebarMenuButton asChild className="h-12 gap-x-3 px-3">
+            <Link href="/" prefetch>
+              <span className="flex size-9 items-center justify-center rounded-md bg-primary/10">
+                <Image width={24} height={24} alt="nodebase" src="/logos/logo.svg" />
+              </span>
+              <span className="font-semibold text-sm">Nodebase</span>
+            </Link>
+          </SidebarMenuButton>
+        </SidebarMenuItem>
+      </SidebarHeader>
             <SidebarContent>
                 {menuItems.map((group)=>(
                     <SidebarGroup key={group.title}>
@@ -83,7 +90,7 @@ const AppSidebar = () => {
                                         : pathname.startsWith(item.url)
                                     }
                                     asChild
-                                    className="gap-x-4 h-10 px-4"
+                                    className="gap-x-4 h-10 px-4 data-[active=true]:bg-primary/10 data-[active=true]:text-primary"
                                     >
                                         <Link href={item.url} prefetch>
                                         <item.icon className="size-4"/>
@@ -100,7 +107,7 @@ const AppSidebar = () => {
             </SidebarContent>
             <SidebarFooter>
                 <SidebarMenu>
-                 {!hasActiveSubscription && !isLoading && (<SidebarMenuItem>
+                 {session && !hasActiveSubscription && !isLoading && (<SidebarMenuItem>
                         <SidebarMenuButton
                         tooltip="Upgrade to pro"
                         className="gap-x-4 h-10 px-4"
@@ -110,7 +117,7 @@ const AppSidebar = () => {
                             <span>Upgrade to Pro</span>
                         </SidebarMenuButton>
                     </SidebarMenuItem>)}
-                    <SidebarMenuItem>
+                    {session && <SidebarMenuItem>
                         <SidebarMenuButton
                         tooltip="Billing portal"
                         className="gap-x-4 h-10 px-4"
@@ -119,27 +126,22 @@ const AppSidebar = () => {
                             <CreditCardIcon className="h-4 w-4"/>
                             <span>Billing portal</span>
                         </SidebarMenuButton>
-                    </SidebarMenuItem>
+                    </SidebarMenuItem>}
                     <SidebarMenuItem>
                         <SidebarMenuButton
-                        tooltip="Sign out"
+                        tooltip={session ? "Sign out" : "Account"}
                         className="gap-x-4 h-10 px-4"
-                        onClick={()=> authClient.signOut({
-                            fetchOptions:{
-                                onSuccess:()=>{
-                                    router.push("/login");
-                                },
-                            },
-                        })}
+                        disabled={isSessionPending}
+                        onClick={session ? handleSignOut : () => router.replace("/login")}
                         >
                             <LogOutIcon className="h-4 w-4"/>
-                            <span>Sign out</span>
+                            <span>{session ? "Sign out" : "Account"}</span>
                         </SidebarMenuButton>
                     </SidebarMenuItem>
-                </SidebarMenu>
-            </SidebarFooter>
-        </Sidebar>
-    )
-}
+        </SidebarMenu>
+      </SidebarFooter>
+    </Sidebar>
+  );
+};
 
 export default AppSidebar;

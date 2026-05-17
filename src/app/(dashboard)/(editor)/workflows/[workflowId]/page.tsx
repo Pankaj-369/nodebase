@@ -1,4 +1,4 @@
-import { requireAuth } from "@/lib/auth-utils";
+import { WorkflowEditor } from "@/features/workflows/components/workflow-editor";
 
 interface PageProps{
     params : Promise<{
@@ -7,13 +7,8 @@ interface PageProps{
 };
 
 const page = async({params}: PageProps) => {
-  await requireAuth();
   const {workflowId} = await params;
-  return (
-  <p>
-    Workflow id : {workflowId}
-  </p>
-  )
+  return <WorkflowEditor workflowId={workflowId} />;
 }
 
 export default page

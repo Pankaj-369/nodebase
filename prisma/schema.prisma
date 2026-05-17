@@ -76,11 +76,98 @@ model Verification {
 }
 
 model Workflow {
-  id String @id @default(cuid())
-  name String
+  id        String   @id @default(cuid())
+  name      String
+  graph     Json     @default("{}")
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  userId String
-  user User @relation(fields: [userId],references:[id],onDelete:Cascade)
+  userId     String
+  user       User                @relation(fields: [userId], references: [id], onDelete: Cascade)
+  executions WorkflowExecution[]
+}
+
+model WorkflowExecution {
+  id         String   @id @default(cuid())
+  workflowId String
+  trigger    String
+  status     String   @default("queued")
+  input      Json     @default("{}")
+  output     Json     @default("{}")
+  startedAt  DateTime @default(now())
+  finishedAt DateTime?
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  workflow Workflow               @relation(fields: [workflowId], references: [id], onDelete: Cascade)
+  logs     WorkflowExecutionLog[]
+  lead     BusinessLead?
+  notifications InternalNotification[]
+  tasks GeneratedTask[]
+}
+
+model WorkflowExecutionLog {
+  id          String   @id @default(cuid())
+  executionId String
+  nodeId      String
+  nodeTitle   String
+  nodeKind    String
+  status      String
+  message     String
+  input       Json     @default("{}")
+  output      Json     @default("{}")
+  startedAt   DateTime @default(now())
+  completedAt DateTime?
+  createdAt   DateTime @default(now())
+
+  execution WorkflowExecution @relation(fields: [executionId], references: [id], onDelete: Cascade)
+}
+
+model BusinessLead {
+  id          String   @id @default(cuid())
+  executionId String   @unique
+  workflowId  String
+  name        String
+  company     String?
+  email       String?
+  budget      String?
+  requirement String
+  priority    String
+  urgency     String
+  department  String
+  sentiment   String
+  leadScore   Int
+  status      String   @default("processed")
+  analysis    Json     @default("{}")
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  execution WorkflowExecution @relation(fields: [executionId], references: [id], onDelete: Cascade)
+}
+
+model InternalNotification {
+  id          String   @id @default(cuid())
+  executionId String
+  workflowId  String
+  title       String
+  message     String
+  priority    String
+  department  String
+  read        Boolean  @default(false)
+  createdAt   DateTime @default(now())
+
+  execution WorkflowExecution @relation(fields: [executionId], references: [id], onDelete: Cascade)
+}
+
+model GeneratedTask {
+  id          String   @id @default(cuid())
+  executionId String
+  workflowId  String
+  title       String
+  owner       String
+  due         String
+  status      String   @default("open")
+  createdAt   DateTime @default(now())
+
+  execution WorkflowExecution @relation(fields: [executionId], references: [id], onDelete: Cascade)
 }

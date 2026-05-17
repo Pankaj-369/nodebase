@@ -1,0 +1,58 @@
+
+> nodebase@0.1.0 dev
+> next dev --turbopack
+
+   ▲ Next.js 15.5.4 (Turbopack)
+   - Local:        http://localhost:3000
+   - Network:      http://192.168.1.6:3000
+   - Environments: .env
+
+ ✓ Starting...
+Creating turbopack project { dir: 'C:\\Users\\pc\\Desktop\\notes\\nodebase', testMode: true }
+ ✓ Ready in 5s
+ ○ Compiling /api/trpc/[trpc] ...
+ ✓ Compiled /api/trpc/[trpc] in 19.2s
+ GET /api/trpc/workflows.getOne?batch=1&input=%7B%220%22%3A%7B%22id%22%3A%22cmp9p9chg0003w3vck6fia33n%22%7D%7D 200 in 31165ms
+ GET /api/trpc/workflows.getExecutions?batch=1&input=%7B%220%22%3A%7B%22id%22%3A%22cmp9p9chg0003w3vck6fia33n%22%7D%7D 200 in 33189ms
+ GET /api/trpc/workflows.getExecutions?batch=1&input=%7B%220%22%3A%7B%22id%22%3A%22cmp9p9chg0003w3vck6fia33n%22%7D%7D 200 in 1946ms
+ GET /api/trpc/workflows.getExecutions?batch=1&input=%7B%220%22%3A%7B%22id%22%3A%22cmp9p9chg0003w3vck6fia33n%22%7D%7D 200 in 2000ms
+ GET /api/trpc/workflows.getExecutions?batch=1&input=%7B%220%22%3A%7B%22id%22%3A%22cmp9p9chg0003w3vck6fia33n%22%7D%7D 200 in 1478ms
+ GET /api/trpc/workflows.getExecutions?batch=1&input=%7B%220%22%3A%7B%22id%22%3A%22cmp9p9chg0003w3vck6fia33n%22%7D%7D 200 in 1716ms
+ GET /api/trpc/workflows.getExecutions?batch=1&input=%7B%220%22%3A%7B%22id%22%3A%22cmp9p9chg0003w3vck6fia33n%22%7D%7D 200 in 1497ms
+ GET /api/trpc/workflows.getExecutions?batch=1&input=%7B%220%22%3A%7B%22id%22%3A%22cmp9p9chg0003w3vck6fia33n%22%7D%7D 200 in 2251ms
+ GET /api/trpc/workflows.getExecutions?batch=1&input=%7B%220%22%3A%7B%22id%22%3A%22cmp9p9chg0003w3vck6fia33n%22%7D%7D 200 in 1479ms
+ GET /api/trpc/workflows.getExecutions?batch=1&input=%7B%220%22%3A%7B%22id%22%3A%22cmp9p9chg0003w3vck6fia33n%22%7D%7D 200 in 3214ms
+ GET /api/trpc/workflows.getExecutions?batch=1&input=%7B%220%22%3A%7B%22id%22%3A%22cmp9p9chg0003w3vck6fia33n%22%7D%7D 200 in 1538ms
+ GET /api/trpc/workflows.getExecutions?batch=1&input=%7B%220%22%3A%7B%22id%22%3A%22cmp9p9chg0003w3vck6fia33n%22%7D%7D 200 in 1437ms
+ GET /api/trpc/workflows.getExecutions?batch=1&input=%7B%220%22%3A%7B%22id%22%3A%22cmp9p9chg0003w3vck6fia33n%22%7D%7D 200 in 1544ms
+ GET /api/trpc/workflows.getExecutions?batch=1&input=%7B%220%22%3A%7B%22id%22%3A%22cmp9p9chg0003w3vck6fia33n%22%7D%7D 200 in 2617ms
+ GET /api/trpc/workflows.getExecutions?batch=1&input=%7B%220%22%3A%7B%22id%22%3A%22cmp9p9chg0003w3vck6fia33n%22%7D%7D 200 in 1534ms
+ GET /api/trpc/workflows.getExecutions?batch=1&input=%7B%220%22%3A%7B%22id%22%3A%22cmp9p9chg0003w3vck6fia33n%22%7D%7D 200 in 1610ms
+ GET /api/trpc/workflows.getExecutions?batch=1&input=%7B%220%22%3A%7B%22id%22%3A%22cmp9p9chg0003w3vck6fia33n%22%7D%7D 200 in 1879ms
+ GET /api/trpc/workflows.getExecutions?batch=1&input=%7B%220%22%3A%7B%22id%22%3A%22cmp9p9chg0003w3vck6fia33n%22%7D%7D 200 in 2070ms
+ GET /api/trpc/workflows.getExecutions?batch=1&input=%7B%220%22%3A%7B%22id%22%3A%22cmp9p9chg0003w3vck6fia33n%22%7D%7D 200 in 1568ms
+ GET /api/trpc/workflows.getExecutions?batch=1&input=%7B%220%22%3A%7B%22id%22%3A%22cmp9p9chg0003w3vck6fia33n%22%7D%7D 200 in 1789ms
+ GET /api/trpc/workflows.getExecutions?batch=1&input=%7B%220%22%3A%7B%22id%22%3A%22cmp9p9chg0003w3vck6fia33n%22%7D%7D 200 in 1434ms
+ GET /api/trpc/workflows.getExecutions?batch=1&input=%7B%220%22%3A%7B%22id%22%3A%22cmp9p9chg0003w3vck6fia33n%22%7D%7D 200 in 1471ms
+ GET /api/trpc/workflows.getExecutions?batch=1&input=%7B%220%22%3A%7B%22id%22%3A%22cmp9p9chg0003w3vck6fia33n%22%7D%7D 200 in 2630ms
+ GET /api/trpc/workflows.getExecutions?batch=1&input=%7B%220%22%3A%7B%22id%22%3A%22cmp9p9chg0003w3vck6fia33n%22%7D%7D 200 in 1555ms
+ GET /api/trpc/workflows.getExecutions?batch=1&input=%7B%220%22%3A%7B%22id%22%3A%22cmp9p9chg0003w3vck6fia33n%22%7D%7D 200 in 1643ms
+ GET /api/trpc/workflows.getExecutions?batch=1&input=%7B%220%22%3A%7B%22id%22%3A%22cmp9p9chg0003w3vck6fia33n%22%7D%7D 200 in 1560ms
+ ○ Compiling /workflows/[workflowId] ...
+ GET /api/trpc/workflows.getExecutions?batch=1&input=%7B%220%22%3A%7B%22id%22%3A%22cmp9p9chg0003w3vck6fia33n%22%7D%7D 200 in 2596ms
+ GET /api/trpc/workflows.getExecutions?batch=1&input=%7B%220%22%3A%7B%22id%22%3A%22cmp9p9chg0003w3vck6fia33n%22%7D%7D 200 in 2930ms
+ GET /api/trpc/workflows.getOne?batch=1&input=%7B%220%22%3A%7B%22id%22%3A%22cmp9p9chg0003w3vck6fia33n%22%7D%7D 200 in 3589ms
+ GET /api/trpc/workflows.getExecutions?batch=1&input=%7B%220%22%3A%7B%22id%22%3A%22cmp9p9chg0003w3vck6fia33n%22%7D%7D 200 in 3449ms
+ GET /api/trpc/workflows.getExecutions?batch=1&input=%7B%220%22%3A%7B%22id%22%3A%22cmp9p9chg0003w3vck6fia33n%22%7D%7D 200 in 2335ms
+ GET /api/trpc/workflows.getExecutions?batch=1&input=%7B%220%22%3A%7B%22id%22%3A%22cmp9p9chg0003w3vck6fia33n%22%7D%7D 200 in 1863ms
+ GET /api/trpc/workflows.getExecutions?batch=1&input=%7B%220%22%3A%7B%22id%22%3A%22cmp9p9chg0003w3vck6fia33n%22%7D%7D 200 in 2151ms
+ GET /api/auth/customer/state 200 in 20231ms
+ GET /api/trpc/workflows.getExecutions?batch=1&input=%7B%220%22%3A%7B%22id%22%3A%22cmp9p9chg0003w3vck6fia33n%22%7D%7D 200 in 1769ms
+ GET /api/trpc/workflows.getExecutions?batch=1&input=%7B%220%22%3A%7B%22id%22%3A%22cmp9p9chg0003w3vck6fia33n%22%7D%7D 200 in 1766ms
+ GET /api/trpc/workflows.getExecutions?batch=1&input=%7B%220%22%3A%7B%22id%22%3A%22cmp9p9chg0003w3vck6fia33n%22%7D%7D 200 in 1975ms
+ GET /api/trpc/workflows.getExecutions?batch=1&input=%7B%220%22%3A%7B%22id%22%3A%22cmp9p9chg0003w3vck6fia33n%22%7D%7D 200 in 2006ms
+ GET /api/trpc/workflows.getExecutions?batch=1&input=%7B%220%22%3A%7B%22id%22%3A%22cmp9p9chg0003w3vck6fia33n%22%7D%7D 200 in 3199ms
+ GET /api/trpc/workflows.getExecutions?batch=1&input=%7B%220%22%3A%7B%22id%22%3A%22cmp9p9chg0003w3vck6fia33n%22%7D%7D 200 in 1536ms
+ GET /api/trpc/workflows.getExecutions?batch=1&input=%7B%220%22%3A%7B%22id%22%3A%22cmp9p9chg0003w3vck6fia33n%22%7D%7D 200 in 1629ms
+ GET /api/trpc/workflows.getExecutions?batch=1&input=%7B%220%22%3A%7B%22id%22%3A%22cmp9p9chg0003w3vck6fia33n%22%7D%7D 200 in 1887ms
+ GET /api/trpc/workflows.getExecutions?batch=1&input=%7B%220%22%3A%7B%22id%22%3A%22cmp9p9chg0003w3vck6fia33n%22%7D%7D 200 in 1833ms

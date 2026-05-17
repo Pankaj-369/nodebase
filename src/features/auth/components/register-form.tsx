@@ -63,13 +63,13 @@ export function RegisterForm() {
 
     return (
         <div className="flex flex-col gap-6">
-            <Card>
+            <Card className="rounded-lg shadow-sm">
                 <CardHeader className="text-center">
-                    <CardTitle>
-                        Get Started
+                    <CardTitle className="text-2xl">
+                        Create workspace
                     </CardTitle>
                     <CardDescription>
-                        Create your account to get started
+                        Start building workflow automations
                     </CardDescription>
                 </CardHeader>
                 <CardContent>
@@ -108,7 +108,7 @@ export function RegisterForm() {
                                                 <FormControl>
                                                     <Input
                                                         type="email"
-                                                        placeholder="m@example.com"
+                                                        placeholder="you@company.com"
                                                         {...field}
                                                     />
                                                 </FormControl>

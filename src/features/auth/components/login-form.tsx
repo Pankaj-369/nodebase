@@ -54,13 +54,13 @@ export function LoginForm(){
 
     return (
         <div className="flex flex-col gap-6">
-            <Card>
+            <Card className="rounded-lg shadow-sm">
                 <CardHeader className="text-center">
-                    <CardTitle>
-                        Welcome bcak
+                    <CardTitle className="text-2xl">
+                        Welcome back
                     </CardTitle>
                     <CardDescription>
-                        Login to continue
+                        Sign in to your automation workspace
                     </CardDescription>
                 </CardHeader>
                 <CardContent>
@@ -99,7 +99,7 @@ export function LoginForm(){
                                         <FormControl>
                                             <Input 
                                             type="email"
-                                            placeholder="m@example.com"
+                                            placeholder="you@company.com"
                                             {...field}
                                             />
                                         </FormControl>
@@ -126,7 +126,7 @@ export function LoginForm(){
                                 />
                                 <Button  type="submit" className="w-full"
                                  disabled={isPending}>
-                                    Login
+                                    Sign in
                                 </Button>
                             </div>
                             <div className="text-center text-sm">

@@ -1,13 +1,7 @@
-import { requireAuth } from '@/lib/auth-utils'
-import React from 'react'
+import { WorkflowsDashboard } from "@/features/workflows/components/workflows-dashboard";
 
-const Page =async () => {
-  await requireAuth();
-  return (
-    <div>
-      Workflows
-    </div>
-  )
-}
+const Page = () => {
+  return <WorkflowsDashboard />;
+};
 
-export default Page
+export default Page;
